@@ -2,6 +2,8 @@
 
 A full-stack CRUD note-taking web application built with the **MERN stack (MongoDB, Express, React, Node.js)**, Tailwind CSS, DaisyUI, and Upstash Redis rate limiting.
 
+**Live Demo:** https://thinkboard-yc9g.onrender.com/
+
 ## Features
 
 - **Create, Read, Update & Delete Notes:** Full REST API backed by MongoDB Atlas and Mongoose.
