@@ -1,16 +1,63 @@
-# React + Vite
+# ThinkBoard Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite client application for **ThinkBoard**, styled with Tailwind CSS v3 and DaisyUI v4 (`forest` theme).
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **Vite 8**
+- **React Router** (`/` Home, `/create` Create Note, `/note/:id` Note Detail & Edit)
+- **Axios** (shared API instance in `src/lib/axios.js`)
+- **Tailwind CSS v3** + **DaisyUI v4** (`forest` theme)
+- **Lucide React** (icons)
+- **React Hot Toast** (success/error notifications)
 
-## React Compiler
+## Folder Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+frontend/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── NoteCard.jsx
+│   │   ├── NotesNotFound.jsx
+│   │   └── RateLimitedUI.jsx
+│   ├── lib/
+│   │   ├── axios.js
+│   │   └── utils.js
+│   ├── pages/
+│   │   ├── CreatePage.jsx
+│   │   ├── HomePage.jsx
+│   │   └── NoteDetailPage.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── postcss.config.js
+└── tailwind.config.js
+```
 
-## Expanding the Oxlint configuration
+## API Configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`src/lib/axios.js` switches the Axios `baseURL` automatically based on Vite's mode:
+
+- **Development:** `http://localhost:5001/api`
+- **Production:** `/api` (served from the same origin as the Express backend)
+
+## Available Scripts
+
+Run inside the `frontend/` directory:
+
+```bash
+npm install      # Install dependencies
+npm run dev      # Start Vite dev server (http://localhost:5173)
+npm run build    # Build production bundle into dist/
+npm run preview  # Preview the production build locally
+npm run lint     # Run oxlint
+```
+
+## Author
+
+**Aman Krishna Thakur**
+- GitHub: [@AmanKrishnaThakur](https://github.com/AmanKrishnaThakur)
